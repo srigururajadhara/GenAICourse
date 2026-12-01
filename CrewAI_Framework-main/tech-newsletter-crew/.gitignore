@@ -1,0 +1,15 @@
+# API credentials
+.env
+
+# Python virtual environments
+venv/
+.venv/
+crewai_venv312/
+crew_venv312/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
