@@ -5,3 +5,5 @@ venv*/
 .venv/
 __pycache__/
 .ipynb_checkpoints/
+# CrewAI virtual environment
+/crewai_venv312/
