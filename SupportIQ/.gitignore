@@ -1,0 +1,24 @@
+
+# API keys and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Generated runtime data
+answers.txt
+vector_store/
+uploads/
+
+# macOS
+.DS_Store

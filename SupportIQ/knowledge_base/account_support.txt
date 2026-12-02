@@ -1,0 +1,82 @@
+# TechNova Solutions — Account Support Guide
+
+**Document Type:** Account Support Documentation  
+**Company:** TechNova Solutions  
+**Version:** 1.0  
+**Status:** Fictional demonstration content
+
+## 1. Login Assistance
+
+Customers can sign in to TechNova Desk using their registered email address and password.
+
+If a customer cannot log in, ask them to:
+
+1. Confirm that they are using the correct registered email address.
+2. Check that Caps Lock is turned off.
+3. Confirm that their internet connection is working.
+4. Refresh the login page and try again.
+5. Use the password reset option if the password is not accepted.
+
+## 2. Password Reset
+
+To reset a forgotten password:
+
+1. Open the TechNova Desk login page.
+2. Select "Forgot Password?"
+3. Enter the registered email address.
+4. Submit the password reset request.
+5. Check the email inbox for the password reset link.
+6. Follow the instructions in the email to create a new password.
+
+If the reset email does not arrive, check the spam or junk folder.
+
+For security reasons, support representatives must never ask customers to share their current password.
+
+## 3. Account Lockout
+
+An account may become temporarily locked after multiple unsuccessful login attempts.
+
+Recommended actions:
+
+1. Stop repeated login attempts.
+2. Wait 15 minutes.
+3. Check the registered email for account notifications.
+4. Try signing in again.
+5. If access is still unavailable, contact the support team.
+
+## 4. Email Verification
+
+New users must verify their registered email address before accessing all account features.
+
+If the verification email is missing:
+
+1. Check the spam or junk folder.
+2. Confirm that the email address was entered correctly.
+3. Use the resend verification option if available.
+4. Contact support if verification remains unsuccessful.
+
+## 5. Changing Account Information
+
+Customers can update their profile information from:
+
+**Dashboard → Settings → Profile**
+
+Some account changes may require additional verification.
+
+## 6. Account Security
+
+- Never share passwords or verification codes.
+- Use a unique and strong password.
+- Sign out when using a shared computer.
+- Report suspicious account activity to support.
+- Do not send sensitive account credentials through support tickets.
+
+## 7. Support Escalation
+
+If the customer cannot recover account access using the steps above, the support representative should escalate the issue to the account support team.
+
+The representative should record the issue description and relevant error details without requesting passwords or verification codes.
+
+## 8. Important Notes
+
+This document contains fictional account support procedures created exclusively for the SupportIQ demonstration.

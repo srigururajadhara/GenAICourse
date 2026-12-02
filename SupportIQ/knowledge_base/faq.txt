@@ -1,0 +1,91 @@
+# TechNova Solutions — Frequently Asked Questions (FAQ)
+
+**Document Type:** Frequently Asked Questions  
+**Company:** TechNova Solutions  
+**Version:** 1.0  
+**Status:** Fictional demonstration content
+
+## Q1. What is TechNova Desk?
+
+TechNova Desk is a fictional cloud-based customer workspace platform used to manage support tickets, customer requests, team assignments, notifications, and reports.
+
+## Q2. How do I create an account?
+
+Open the TechNova Desk login page, select "Create Account", enter your registered email address, create a password, and verify your email address.
+
+## Q3. I forgot my password. What should I do?
+
+Select "Forgot Password?" on the login page. Enter your registered email address and follow the password reset instructions sent to your inbox.
+
+## Q4. What should I do if my account is locked?
+
+Stop repeated login attempts and wait 15 minutes before trying again. If you still cannot access your account, contact the support team.
+
+## Q5. What is error code TN-204?
+
+TN-204 means the dashboard cannot retrieve the latest workspace data.
+
+Try checking your internet connection, refreshing the dashboard, and signing out and back in. If the problem continues, report TN-204 to technical support.
+
+## Q6. Why are notifications not appearing?
+
+Check your notification preferences under Settings, confirm that browser notifications are allowed, and refresh the application. Also check your email spam folder for missed notifications.
+
+## Q7. How can I view my assigned tickets?
+
+Open the TechNova Desk dashboard and select "My Tickets" to view tickets assigned to your account.
+
+## Q8. What are the available ticket statuses?
+
+The five ticket statuses are:
+
+- Open
+- In Progress
+- Pending
+- Resolved
+- Closed
+
+## Q9. What are the support operating hours?
+
+The fictional support hours are:
+
+- Monday to Friday: 9:00 AM – 6:00 PM IST
+- Saturday: 10:00 AM – 2:00 PM IST
+- Sunday: Closed
+
+Public holidays are also closed.
+
+## Q10. How long does support take to respond?
+
+The fictional initial response targets are:
+
+- Low priority: Within 2 business days.
+- Medium priority: Within 1 business day.
+- High priority: Within 4 business hours.
+- Critical priority: Within 1 business hour.
+
+These are demonstration targets, not guaranteed resolution times.
+
+## Q11. Can I share my password with support?
+
+No. Customers must never share passwords or authentication codes with support representatives.
+
+## Q12. What should I do if troubleshooting does not resolve my issue?
+
+Contact technical support and provide the issue description, relevant error code, approximate time of occurrence, and troubleshooting steps already attempted. Never include your password or authentication codes.
+
+## Q13. Which browsers are supported?
+
+The fictional platform supports recent versions of Google Chrome, Mozilla Firefox, Microsoft Edge, and Safari.
+
+## Q14. Where can I change my profile information?
+
+Navigate to:
+
+**Dashboard → Settings → Profile**
+
+Some changes may require additional verification.
+
+## Important Disclaimer
+
+All products, policies, procedures, operating hours, and response targets in this FAQ are fictional and created exclusively for the SupportIQ demonstration.

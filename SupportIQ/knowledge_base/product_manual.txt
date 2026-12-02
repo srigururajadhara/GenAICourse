@@ -1,0 +1,70 @@
+# TechNova Solutions — Product Manual
+
+**Document Type:** Product Documentation  
+**Company:** TechNova Solutions  
+**Version:** 1.0  
+**Status:** Fictional demonstration content
+
+## 1. Product Overview
+
+TechNova Solutions provides a fictional cloud-based customer workspace platform called TechNova Desk.
+
+TechNova Desk helps businesses manage customer requests, support tickets, team assignments, and customer communication from one dashboard.
+
+## 2. Main Features
+
+- **Ticket Management:** Create, update, assign, and track customer support tickets.
+- **Customer Dashboard:** View customer requests and their current status.
+- **Team Assignment:** Assign tickets to available support representatives.
+- **Notifications:** Receive notifications when a ticket is updated.
+- **Reports:** View ticket counts, resolution status, and team activity.
+
+## 3. Account Setup
+
+To create a TechNova Desk account:
+
+1. Open the TechNova Desk login page.
+2. Select "Create Account."
+3. Enter your registered email address.
+4. Create a password that meets the password requirements.
+5. Verify your email address using the verification link.
+6. Sign in to your account.
+
+## 4. Dashboard Navigation
+
+The dashboard contains these sections:
+
+- **Overview:** Displays a summary of support activity.
+- **My Tickets:** Shows tickets assigned to the signed-in user.
+- **All Tickets:** Shows tickets accessible to the user's role.
+- **Customers:** Displays customer records.
+- **Reports:** Displays basic support performance reports.
+- **Settings:** Contains account and workspace preferences.
+
+## 5. Supported Browsers
+
+For this fictional demonstration, TechNova Desk supports recent versions of:
+
+- Google Chrome
+- Mozilla Firefox
+- Microsoft Edge
+- Safari
+
+An updated browser is recommended.
+
+## 6. Ticket Statuses
+
+Tickets can have the following statuses:
+
+- **Open:** A new request has been received.
+- **In Progress:** A support representative is working on the request.
+- **Pending:** The team is waiting for additional information.
+- **Resolved:** A solution has been provided.
+- **Closed:** The ticket has been completed and closed.
+
+## 7. Important Notes
+
+- Users should not share their passwords with anyone.
+- Access to dashboard features depends on the user's assigned role.
+- If a feature is unavailable, contact the support team.
+- This document contains fictional information created exclusively for the SupportIQ demonstration.
