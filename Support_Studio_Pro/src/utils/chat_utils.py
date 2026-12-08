@@ -19,6 +19,37 @@ ORDER_KEYWORDS = (
 )
 
 
+def _clean_agent_reply(raw_text: object, fallback: str = "Your request has been processed.") -> str:
+    """Strip CrewAI ReAct trace lines so only the clean user-facing answer is shown."""
+    text = str(raw_text or "").strip()
+    if not text:
+        return fallback
+
+    if "Final Answer:" in text:
+        text = text.split("Final Answer:")[-1].strip()
+
+    cleaned_lines: list[str] = []
+    skip_json_block = False
+
+    for line in text.splitlines():
+        stripped = line.strip()
+        if re.match(r"^(Thought|Action|Observation)\s*:", stripped, flags=re.IGNORECASE):
+            skip_json_block = False
+            continue
+        if re.match(r"^Action Input\s*:", stripped, flags=re.IGNORECASE):
+            after_colon = stripped.split(":", 1)[1].strip()
+            skip_json_block = after_colon.startswith("{") and not after_colon.endswith("}")
+            continue
+        if skip_json_block:
+            if stripped.endswith("}"):
+                skip_json_block = False
+            continue
+        cleaned_lines.append(line)
+
+    cleaned = "\n".join(cleaned_lines).strip()
+    return cleaned or fallback
+
+
 def ask_order_agent(customer_question: str, customer_id: str = "", order_id: str = "") -> str:
     from crewai import Crew, Process, Task
     context_bits = []
@@ -44,7 +75,7 @@ def ask_order_agent(customer_question: str, customer_id: str = "", order_id: str
         agent=get_order_agent(),
     )
     crew = Crew(agents=[get_order_agent()], tasks=[task], process=Process.sequential, verbose=False)
-    return str(crew.kickoff())
+    return _clean_agent_reply(crew.kickoff(), fallback="Your cart or order request has been processed.")
 
 
 def ask_support_agent(customer_question: str) -> str:
@@ -62,7 +93,7 @@ def ask_support_agent(customer_question: str) -> str:
         agent=get_support_agent(),
     )
     crew = Crew(agents=[get_support_agent()], tasks=[task], process=Process.sequential, verbose=False)
-    return str(crew.kickoff())
+    return _clean_agent_reply(crew.kickoff(), fallback="I could not find a matching policy in the FAQ knowledge base.")
 
 
 def run_order_agent_local(customer_question: str, customer_id: str = "", order_id: str = "") -> dict:
@@ -70,7 +101,7 @@ def run_order_agent_local(customer_question: str, customer_id: str = "", order_i
     norm = q.lower()
 
     if any(k in norm for k in CART_KEYWORDS):
-        answer = execute_cart_request(q)
+        answer = _clean_agent_reply(execute_cart_request(q), fallback="Your cart has been updated.")
         return {
             "answer": answer,
             "tools_used": ["Manage Customer Cart", "Cart_Queries.xlsx"],

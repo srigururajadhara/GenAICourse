@@ -3,6 +3,15 @@ import re
 import threading
 import time
 
+try:
+    from streamlit.runtime.scriptrunner import add_script_run_ctx, get_script_run_ctx
+except Exception:
+    try:
+        from streamlit.runtime.scriptrunner_utils.script_run_context import add_script_run_ctx, get_script_run_ctx
+    except Exception:
+        add_script_run_ctx = None
+        get_script_run_ctx = None
+
 from src.config import has_live_openai_key
 from src.agents.managing_agent import get_managing_agent
 from src.utils.chat_utils import (
@@ -41,9 +50,19 @@ def classify_intent_local(customer_question: str) -> str:
 
 
 def _run_with_timeout(fn, *args, timeout: int = CREWAI_TIMEOUT_SECONDS, **kwargs):
-    """Execute a blocking CrewAI call with a hard timeout so Streamlit never hangs."""
+    """Execute a blocking CrewAI call with a hard timeout and Streamlit ScriptRunContext preserved."""
+    ctx = get_script_run_ctx() if callable(get_script_run_ctx) else None
+
+    def _wrapped(*w_args, **w_kwargs):
+        if ctx is not None and callable(add_script_run_ctx):
+            try:
+                add_script_run_ctx(threading.current_thread(), ctx)
+            except Exception:
+                pass
+        return fn(*w_args, **w_kwargs)
+
     pool = ThreadPoolExecutor(max_workers=1)
-    future = pool.submit(fn, *args, **kwargs)
+    future = pool.submit(_wrapped, *args, **kwargs)
     try:
         return future.result(timeout=timeout)
     finally:

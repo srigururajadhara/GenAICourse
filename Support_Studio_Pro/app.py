@@ -522,21 +522,22 @@ with main_col:
 
         render_escalation_approval_card()
 
-        user_prompt = st.chat_input("Ask about products, cart, orders, policies, or human support...")
-        if st.session_state.pending_question:
-            user_prompt = st.session_state.pending_question
+        pending_prompt = st.session_state.get("_active_prompt")
+        if not pending_prompt and st.session_state.pending_question:
+            pending_prompt = st.session_state.pending_question
             st.session_state.pending_question = None
 
-        if user_prompt:
-            st.session_state.messages.append({"role": "user", "content": user_prompt})
+        if pending_prompt:
+            st.session_state["_active_prompt"] = None
+            st.session_state.messages.append({"role": "user", "content": pending_prompt})
             with st.chat_message("user"):
-                st.markdown(user_prompt)
+                st.markdown(pending_prompt)
 
             with st.chat_message("assistant"):
                 with st.spinner("Routing through Managing Agent..."):
-                    if is_explicit_human_request(user_prompt):
+                    if is_explicit_human_request(pending_prompt):
                         esc = prepare_escalation(
-                            question=user_prompt,
+                            question=pending_prompt,
                             reason="Customer explicitly requested human support",
                             conversation_summary=f"Customer {st.session_state.customer_id} requested human escalation in chat.",
                         )
@@ -553,7 +554,7 @@ with main_col:
                         }
                     else:
                         result = ask_managing_agent_detailed(
-                            user_prompt,
+                            pending_prompt,
                             customer_id=st.session_state.customer_id,
                             order_id=st.session_state.order_id,
                             force_local=st.session_state.force_local_engine,
@@ -562,7 +563,7 @@ with main_col:
                         trace = result
                         if result.get("unresolved_hint") and not st.session_state.get("pending_escalation"):
                             esc = prepare_escalation(
-                                question=user_prompt,
+                                question=pending_prompt,
                                 reason="Automated agent could not resolve from catalog/FAQ",
                                 conversation_summary=reply[:600],
                             )
@@ -626,14 +627,14 @@ with main_col:
                         st.markdown(f"#### {p.get('product_name', '')}")
                         st.markdown(f"**₹{float(p.get('price', 0)):,.2f}** &nbsp;·&nbsp; {'🟢 ' + str(stock) + ' in stock' if stock > 0 else '🔴 Out of stock'}")
                         st.caption(f"{p.get('specifications', '')} · {p.get('warranty_months', 12)}m warranty")
-                        ac1, ac2, ac3 = st.columns([0.9, 1.3, 1.0])
-                        qty = ac1.number_input("Qty", min_value=1, max_value=max(1, stock), value=1, label_visibility="collapsed", key=f"qty_{p['product_id']}")
-                        if ac2.button("Add to Cart", type="primary", disabled=stock <= 0, use_container_width=True, key=f"add_{p['product_id']}"):
-                            st.session_state.pending_question = f"Add {int(qty)} {p['product_name']} to my cart"
-                            st.rerun()
-                        if ac3.button("Inspect", use_container_width=True, key=f"insp_{p['product_id']}"):
-                            st.session_state.inspected_product_id = p["product_id"]
-                            st.rerun()
+                        with st.container(horizontal=True):
+                            qty = st.number_input("Qty", min_value=1, max_value=max(1, stock), value=1, label_visibility="collapsed", key=f"qty_{p['product_id']}")
+                            if st.button("Add to Cart", type="primary", disabled=stock <= 0, key=f"add_{p['product_id']}"):
+                                st.session_state.pending_question = f"Add {int(qty)} {p['product_name']} to my cart"
+                                st.rerun()
+                            if st.button("Inspect", key=f"insp_{p['product_id']}"):
+                                st.session_state.inspected_product_id = p["product_id"]
+                                st.rerun()
 
 
 # ==================================================
@@ -700,5 +701,10 @@ with side_col:
                     st.session_state.pending_question = f"I need human support for order {o['order_id']}"
                     st.rerun()
                 st.divider()
+
+typed_prompt = st.chat_input("Ask about products, cart, orders, policies, or human support...")
+if typed_prompt:
+    st.session_state["_active_prompt"] = typed_prompt
+    st.rerun()
 
 st.markdown('<div class="footer-note">Support Studio Pro · Architecture-Aligned Multi-Agent E-Commerce Suite</div>', unsafe_allow_html=True)

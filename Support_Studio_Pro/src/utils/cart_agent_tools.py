@@ -51,20 +51,58 @@ def _record_cart_query(question: str, action: str, status: str = "SUCCESS", prod
     })
 
 
+def _is_clear_cart_request(normalized: str) -> bool:
+    clean = re.sub(r"[^a-z0-9\s]", " ", normalized).strip()
+    clean = re.sub(r"\s+", " ", clean)
+    exact_phrases = (
+        "clear",
+        "clear cart",
+        "clear my cart",
+        "clear the cart",
+        "clear entire cart",
+        "clear all",
+        "clear all items",
+        "empty",
+        "empty cart",
+        "empty my cart",
+        "empty the cart",
+        "remove all",
+        "remove all items",
+        "remove all items in my cart",
+        "remove all items from my cart",
+        "remove everything",
+        "remove everything from my cart",
+        "delete all",
+        "delete all items",
+        "delete everything",
+        "reset cart",
+        "wipe cart",
+    )
+    if clean in exact_phrases:
+        return True
+    if re.search(r"\b(clear|empty|wipe|reset)\b.*\b(cart|basket|items?)\b", clean):
+        return True
+    if re.search(r"\b(remove|delete)\s+(all|everything)\b", clean):
+        return True
+    return False
+
+
 def execute_cart_request(customer_request: str) -> str:
     request = str(customer_request or "").strip()
     normalized = request.lower()
     cart = st.session_state.setdefault("cart", {})
     promo = st.session_state.get("promo_code", "")
 
-    if any(x in normalized for x in ("clear my cart", "clear cart", "empty my cart", "empty cart", "remove everything", "clear entire cart")):
+    if _is_clear_cart_request(normalized):
         if not cart:
+            st.session_state["promo_code"] = ""
             _record_cart_query(request, "CLEAR_CART", "NO_CHANGE")
             return "Your cart is already empty."
         cart.clear()
+        st.session_state["cart"] = cart
         st.session_state["promo_code"] = ""
-        _record_cart_query(request, "CLEAR_CART")
-        return "Your cart has been cleared."
+        _record_cart_query(request, "CLEAR_CART", "SUCCESS")
+        return "All items have been removed from your cart. Your cart is now empty."
 
     promo_match = re.search(r"\b(?:promo|coupon|code|discount)\s*(?:code)?\s*[:=]?\s*([A-Za-z0-9]{4,16})\b", request, re.IGNORECASE)
     if promo_match or any(code.lower() in normalized for code in ("welcome10", "studio15")):
